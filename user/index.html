@@ -1,0 +1,60 @@
+#!/usr/local/bin/php
+<?php
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+use Dalm\Core\DalmException;
+use Dalm\Ui\UserPages;
+use Dalm\Ui\View;
+
+try {
+    $ctx = dalm_context();
+    if ($ctx['token'] === '') {
+        throw new DalmException('setup_required', dalm_t('setup_body'), 503);
+    }
+
+    $who = $ctx['who'];
+    $page = (string) (dalm_query('page', 'dashboard') ?: 'dashboard');
+    $titles = [
+        'dashboard' => dalm_t('projects'),
+        'create' => dalm_t('new_project'),
+        'import' => dalm_t('import_project'),
+        'project' => dalm_t('project'),
+        'help' => dalm_t('nav_help'),
+    ];
+    $title = $titles[$page] ?? dalm_t('projects');
+
+    View::start($title, $ctx, false);
+
+    switch ($page) {
+        case 'create':
+            UserPages::create($ctx, $who);
+            break;
+        case 'import':
+            UserPages::import($ctx, $who);
+            break;
+        case 'project':
+            $id = (string) (dalm_query('id', '') ?: '');
+            if ($id === '') {
+                throw new DalmException('project_missing', 'Project id is required.', 400);
+            }
+            UserPages::project($ctx, dalm_daemon('project.get', ['id' => $id], $ctx['token']));
+            break;
+        case 'help':
+            UserPages::help();
+            break;
+        default:
+            UserPages::dashboard($ctx, dalm_daemon('project.list', [], $ctx['token']), $who);
+    }
+
+    View::end();
+} catch (DalmException $e) {
+    echo '<link rel="stylesheet" href="/CMD_PLUGINS/' . DALM_PLUGIN_NAME . '/images/app.css">';
+    echo '<div class="dalm-app" dir="ltr">';
+    echo '<div class="dalm-alert dalm-alert-bad"><strong>' . dalm_e(dalm_t('setup_title')) . '</strong><br>' . dalm_e($e->getMessage()) . '</div>';
+    echo '<p class="dalm-muted">Error code: <code>' . dalm_e($e->errorCode()) . '</code></p>';
+    echo '</div>';
+} catch (Throwable $e) {
+    echo '<div class="dalm-alert dalm-alert-bad">Unexpected error. Check the server log.</div>';
+}

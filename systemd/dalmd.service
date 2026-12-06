@@ -1,0 +1,35 @@
+[Unit]
+Description=DirectAdmin Laravel Manager privileged daemon
+Documentation=https://docs.directadmin.com/
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/local/bin/php /usr/local/directadmin/plugins/directadmin_laravel_manager/daemon/dalmd.php
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+RuntimeDirectory=directadmin-laravel-manager
+RuntimeDirectoryMode=0755
+StateDirectory=directadmin-laravel-manager
+StateDirectoryMode=0700
+LogsDirectory=directadmin-laravel-manager
+LogsDirectoryMode=0700
+ConfigurationDirectory=directadmin-laravel-manager
+ConfigurationDirectoryMode=0755
+PrivateTmp=yes
+ProtectHome=no
+ProtectSystem=strict
+ReadWritePaths=/var/lib/directadmin-laravel-manager /var/log/directadmin-laravel-manager /run/directadmin-laravel-manager /home /usr/local/directadmin/data /etc/directadmin-laravel-manager /etc/systemd/system
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+NoNewPrivileges=no
+
+[Install]
+WantedBy=multi-user.target

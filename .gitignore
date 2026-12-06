@@ -1,0 +1,24 @@
+# Build artifacts
+*.zip
+*.tar.gz
+*.tar
+
+# Runtime and local state
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+*.pid
+
+# Secrets and local overrides
+.env
+.env.*
+master.key
+config/config.local.php
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

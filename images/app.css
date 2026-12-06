@@ -1,0 +1,242 @@
+:root {
+    --dalm-bg: #f4f6f9;
+    --dalm-surface: #ffffff;
+    --dalm-border: #dde3ea;
+    --dalm-text: #1d2733;
+    --dalm-muted: #697586;
+    --dalm-primary: #2563eb;
+    --dalm-primary-dark: #1d4ed8;
+    --dalm-ok: #15803d;
+    --dalm-ok-bg: #dcfce7;
+    --dalm-warn: #a16207;
+    --dalm-warn-bg: #fef3c7;
+    --dalm-bad: #b91c1c;
+    --dalm-bad-bg: #fee2e2;
+    --dalm-muted-bg: #e5e7eb;
+    --dalm-radius: 10px;
+    --dalm-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .1);
+}
+
+* { box-sizing: border-box; }
+
+.dalm-app {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--dalm-text);
+    background: var(--dalm-bg);
+    padding: 18px;
+    border-radius: var(--dalm-radius);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dalm-app a { color: var(--dalm-primary); text-decoration: none; }
+.dalm-app a:hover { text-decoration: underline; }
+
+.dalm-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--dalm-surface);
+    border: 1px solid var(--dalm-border);
+    border-radius: var(--dalm-radius);
+    box-shadow: var(--dalm-shadow);
+    margin-bottom: 12px;
+}
+
+.dalm-brand { display: flex; align-items: center; gap: 10px; }
+.dalm-brand strong { display: block; font-size: 15px; }
+.dalm-brand small { display: block; color: var(--dalm-muted); font-size: 12px; }
+.dalm-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; font-weight: 700; font-size: 18px;
+}
+.dalm-topbar-actions { display: flex; align-items: center; gap: 12px; }
+.dalm-user { color: var(--dalm-muted); font-size: 13px; }
+.dalm-lang {
+    border: 1px solid var(--dalm-border);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px;
+    background: #fff;
+}
+
+.dalm-nav {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 16px;
+}
+.dalm-nav a {
+    padding: 8px 12px; border-radius: 8px; color: var(--dalm-text);
+    border: 1px solid transparent; font-weight: 500;
+}
+.dalm-nav a:hover { background: #eef2f7; text-decoration: none; }
+.dalm-nav a.active { background: var(--dalm-primary); color: #fff; }
+
+.dalm-page-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; margin-bottom: 16px;
+}
+.dalm-page-head h1 { margin: 0 0 4px; font-size: 22px; }
+.dalm-page-head p { margin: 0; color: var(--dalm-muted); }
+.dalm-page-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.dalm-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--dalm-border); background: #fff; color: var(--dalm-text);
+    cursor: pointer; font-size: 13px; font-weight: 500; line-height: 1.2;
+}
+.dalm-btn:hover { background: #f8fafc; text-decoration: none; }
+.dalm-btn-primary { background: var(--dalm-primary); border-color: var(--dalm-primary); color: #fff; }
+.dalm-btn-primary:hover { background: var(--dalm-primary-dark); }
+.dalm-btn-danger { background: var(--dalm-bad); border-color: var(--dalm-bad); color: #fff; }
+.dalm-btn-danger:hover { background: #991b1b; }
+.dalm-btn-small { padding: 5px 9px; font-size: 12px; }
+
+.dalm-card {
+    background: var(--dalm-surface);
+    border: 1px solid var(--dalm-border);
+    border-radius: var(--dalm-radius);
+    box-shadow: var(--dalm-shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+.dalm-card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; border-bottom: 1px solid var(--dalm-border);
+}
+.dalm-card-head h2 { margin: 0; font-size: 15px; }
+.dalm-card-body { padding: 16px; }
+
+.dalm-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+.dalm-project-card {
+    background: var(--dalm-surface); border: 1px solid var(--dalm-border);
+    border-radius: var(--dalm-radius); padding: 14px; box-shadow: var(--dalm-shadow);
+}
+.dalm-project-head { display: flex; justify-content: space-between; gap: 10px; }
+.dalm-project-head h2 { margin: 0 0 4px; font-size: 16px; }
+.dalm-project-head p { margin: 0; color: var(--dalm-muted); font-size: 12px; }
+.dalm-project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; color: var(--dalm-muted); font-size: 12px; }
+.dalm-project-meta span { background: #f1f5f9; padding: 3px 7px; border-radius: 999px; }
+.dalm-project-actions { display: flex; gap: 8px; }
+
+.dalm-badge {
+    display: inline-flex; align-items: center; padding: 3px 8px;
+    border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: capitalize;
+    background: var(--dalm-muted-bg); color: #374151; white-space: nowrap;
+}
+.dalm-badge-ok { background: var(--dalm-ok-bg); color: var(--dalm-ok); }
+.dalm-badge-warn { background: var(--dalm-warn-bg); color: var(--dalm-warn); }
+.dalm-badge-bad { background: var(--dalm-bad-bg); color: var(--dalm-bad); }
+.dalm-badge-muted { background: var(--dalm-muted-bg); color: #4b5563; }
+
+.dalm-alert {
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 14px;
+    border: 1px solid transparent; font-size: 13px;
+}
+.dalm-alert-ok { background: var(--dalm-ok-bg); border-color: #bbf7d0; color: #14532d; }
+.dalm-alert-bad { background: var(--dalm-bad-bg); border-color: #fecaca; color: #7f1d1d; }
+.dalm-inline-error { color: var(--dalm-bad); font-size: 12px; margin-top: 8px; display: block; }
+.dalm-error { color: var(--dalm-bad); }
+
+.dalm-kv { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 8px 14px; margin: 0; }
+.dalm-kv dt { color: var(--dalm-muted); }
+.dalm-kv dd { margin: 0; word-break: break-word; }
+
+.dalm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dalm-table th, .dalm-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--dalm-border); vertical-align: top; }
+.dalm-app.dalm-rtl .dalm-table th, .dalm-app.dalm-rtl .dalm-table td { text-align: right; }
+.dalm-table th { color: var(--dalm-muted); font-weight: 600; font-size: 12px; background: #fafbfc; }
+.dalm-wrap { max-width: 360px; word-break: break-word; }
+.dalm-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.dalm-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 14px; border-bottom: 1px solid var(--dalm-border); }
+.dalm-tab {
+    border: 0; background: transparent; padding: 9px 12px; cursor: pointer;
+    color: var(--dalm-muted); font-weight: 500; border-bottom: 2px solid transparent;
+}
+.dalm-tab.active { color: var(--dalm-primary); border-bottom-color: var(--dalm-primary); }
+.dalm-tab-panel { display: none; }
+.dalm-tab-panel.active { display: block; }
+
+.dalm-form { max-width: 860px; }
+.dalm-field { margin-bottom: 12px; display: flex; flex-direction: column; gap: 5px; }
+.dalm-field label { font-weight: 600; font-size: 13px; }
+.dalm-field small { color: var(--dalm-muted); font-size: 12px; }
+.dalm-field input, .dalm-field select, .dalm-inline-form input, .dalm-inline-form select, .dalm-inline-form textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--dalm-border);
+    border-radius: 8px; background: #fff; color: var(--dalm-text); font-size: 13px;
+}
+.dalm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dalm-form-actions { display: flex; gap: 8px; margin-top: 16px; }
+.dalm-radio-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.dalm-radio-row label { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; }
+
+.dalm-inline-form {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin: 10px 0;
+}
+.dalm-inline-form input, .dalm-inline-form select { width: auto; min-width: 120px; flex: 1 1 120px; }
+.dalm-button-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+.dalm-pre {
+    background: #0f172a; color: #e2e8f0; padding: 12px;
+    border-radius: 8px; overflow: auto; font-size: 12px; line-height: 1.5;
+    max-height: 420px; white-space: pre-wrap; word-break: break-word;
+}
+.dalm-log-output { min-height: 80px; }
+
+.dalm-empty {
+    background: var(--dalm-surface); border: 1px dashed var(--dalm-border);
+    border-radius: var(--dalm-radius); padding: 36px 16px; text-align: center;
+    color: var(--dalm-muted);
+}
+.dalm-muted { color: var(--dalm-muted); }
+.dalm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.dalm-stat {
+    background: var(--dalm-surface); border: 1px solid var(--dalm-border);
+    border-radius: var(--dalm-radius); padding: 16px; box-shadow: var(--dalm-shadow);
+}
+.dalm-stat span { display: block; font-size: 26px; font-weight: 700; }
+.dalm-stat small { color: var(--dalm-muted); }
+.dalm-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dalm-project-status { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+
+.dalm-toast {
+    position: fixed; z-index: 99999; inset-inline-end: 20px; bottom: 20px;
+    padding: 10px 14px; border-radius: 8px; color: #fff; background: #111827;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25); max-width: 420px; font-size: 13px;
+}
+.dalm-toast-bad { background: var(--dalm-bad); }
+.dalm-toast-ok { background: var(--dalm-ok); }
+
+.dalm-modal {
+    position: fixed; inset: 0; z-index: 99998; background: rgba(15, 23, 42, .55);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.dalm-modal[hidden] { display: none; }
+.dalm-modal-box {
+    background: #fff; border-radius: 12px; width: min(760px, 100%);
+    max-height: 85vh; overflow: auto; padding: 18px; box-shadow: 0 25px 50px rgba(0,0,0,.3);
+}
+.dalm-modal-box h3 { margin-top: 0; }
+.dalm-modal-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+.dalm-job-status { font-weight: 700; margin-bottom: 8px; }
+.dalm-job-log { max-height: 50vh; }
+
+.dalm-help-list { padding-inline-start: 20px; }
+.dalm-help-list li { margin-bottom: 6px; }
+
+.dalm-app.dalm-rtl { direction: rtl; text-align: right; }
+.dalm-app.dalm-rtl .dalm-kv { grid-template-columns: minmax(120px, 190px) 1fr; }
+
+@media (max-width: 720px) {
+    .dalm-app { padding: 10px; }
+    .dalm-row, .dalm-two-col { grid-template-columns: 1fr; }
+    .dalm-page-head { flex-direction: column; }
+    .dalm-kv { grid-template-columns: 1fr; }
+    .dalm-table { display: block; overflow-x: auto; }
+}

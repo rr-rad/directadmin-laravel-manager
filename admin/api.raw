@@ -1,0 +1,64 @@
+#!/usr/local/bin/php
+<?php
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+use Dalm\Core\DalmException;
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, max-age=0');
+header('X-Content-Type-Options: nosniff');
+
+$allowed = [
+    'admin.overview', 'admin.users', 'admin.projects', 'admin.limits',
+    'admin.limit.set', 'admin.audit', 'admin.diagnostics', 'admin.project.action',
+    'admin.project.get', 'admin.user.repair', 'admin.user.get', 'job.status',
+];
+
+try {
+    $ctx = dalm_context();
+    if ($ctx['token'] === '') {
+        throw new DalmException('setup_required', 'The admin client token is missing.', 503);
+    }
+    if (($ctx['who']['user']['usertype'] ?? '') !== 'admin') {
+        throw new DalmException('admin_required', 'Administrator access is required.', 403);
+    }
+    if (dalm_request_method() !== 'POST') {
+        throw new DalmException('method_not_allowed', 'POST required.', 405);
+    }
+
+    $action = (string) (dalm_query('action', '') ?: '');
+    if (!in_array($action, $allowed, true)) {
+        throw new DalmException('invalid_action', 'Unknown action.', 400);
+    }
+
+    $post = dalm_post();
+    if (!dalm_csrf_verify((string) ($post['csrf'] ?? ''), $ctx['token'])) {
+        throw new DalmException('csrf_failed', 'The security token expired. Reload the page.', 403);
+    }
+
+    $payload = [];
+    if (isset($post['payload']) && is_string($post['payload']) && $post['payload'] !== '') {
+        $decoded = json_decode($post['payload'], true);
+        if (!is_array($decoded)) {
+            throw new DalmException('invalid_payload', 'Invalid request payload.', 400);
+        }
+        $payload = $decoded;
+    }
+
+    $data = dalm_daemon($action, $payload, $ctx['token']);
+    echo json_encode(['ok' => true, 'data' => $data], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+} catch (DalmException $e) {
+    http_response_code($e->httpStatus());
+    echo json_encode([
+        'ok' => false,
+        'error' => ['code' => $e->errorCode(), 'message' => $e->getMessage()],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode([
+        'ok' => false,
+        'error' => ['code' => 'internal_error', 'message' => 'An internal error occurred.'],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+}

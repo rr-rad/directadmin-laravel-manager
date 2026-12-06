@@ -1,0 +1,60 @@
+#!/usr/local/bin/php
+<?php
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+use Dalm\Core\DalmException;
+use Dalm\Ui\AdminPages;
+use Dalm\Ui\View;
+
+try {
+    $ctx = dalm_context();
+    if ($ctx['token'] === '') {
+        throw new DalmException('setup_required', 'The admin client token is missing. Run the install/repair command as root.', 503);
+    }
+    if (($ctx['who']['user']['usertype'] ?? '') !== 'admin') {
+        throw new DalmException('admin_required', 'Administrator access is required.', 403);
+    }
+
+    $page = (string) (dalm_query('page', 'overview') ?: 'overview');
+    $titles = [
+        'overview' => dalm_t('admin_overview'),
+        'limits' => dalm_t('admin_limits'),
+        'users' => dalm_t('admin_users'),
+        'projects' => dalm_t('admin_projects'),
+        'audit' => dalm_t('admin_audit'),
+        'diagnostics' => dalm_t('admin_diagnostics'),
+    ];
+    $title = $titles[$page] ?? dalm_t('admin_overview');
+
+    View::start($title, $ctx, true);
+
+    switch ($page) {
+        case 'limits':
+            AdminPages::limits($ctx, dalm_daemon('admin.limits', [], $ctx['token']));
+            break;
+        case 'users':
+            AdminPages::users($ctx, dalm_daemon('admin.users', [], $ctx['token']));
+            break;
+        case 'projects':
+            AdminPages::projects($ctx, dalm_daemon('admin.projects', [], $ctx['token']));
+            break;
+        case 'audit':
+            AdminPages::audit($ctx, dalm_daemon('admin.audit', ['limit' => 200], $ctx['token']));
+            break;
+        case 'diagnostics':
+            AdminPages::diagnostics($ctx, dalm_daemon('admin.diagnostics', [], $ctx['token']));
+            break;
+        default:
+            AdminPages::overview($ctx, dalm_daemon('admin.overview', [], $ctx['token']));
+    }
+
+    View::end();
+} catch (DalmException $e) {
+    echo '<link rel="stylesheet" href="/CMD_PLUGINS_ADMIN/' . DALM_PLUGIN_NAME . '/images/app.css">';
+    echo '<div class="dalm-app" dir="ltr"><div class="dalm-alert dalm-alert-bad"><strong>Laravel Manager</strong><br>' . dalm_e($e->getMessage()) . '</div>';
+    echo '<p class="dalm-muted">Error code: <code>' . dalm_e($e->errorCode()) . '</code></p></div>';
+} catch (Throwable $e) {
+    echo '<div class="dalm-alert dalm-alert-bad">Unexpected error. Check the server log.</div>';
+}
