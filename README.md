@@ -9,30 +9,6 @@ keep control over packages, limits, PHP versions, and project permissions.
 > **Status:** v1.0.0 — early release. Test on a staging user and domain before
 > using it in production.
 
----
-
-## For GitHub
-
-**Suggested repository name**
-
-```text
-directadmin-laravel-manager
-```
-
-**Suggested short description (English)**
-
-```text
-A secure DirectAdmin plugin for creating, deploying, and managing isolated Laravel applications without SSH.
-```
-
-**Suggested topics**
-
-```text
-directadmin, laravel, php, hosting, control-panel, deployment, shared-hosting
-```
-
----
-
 ## English
 
 ### What is it?
@@ -128,8 +104,19 @@ in **Admin → Laravel Manager → Limits**.
 
 ### License
 
-No license has been selected yet. Add a `LICENSE` file before publishing the
-repository publicly.
+This project is **source-available**, not open source. It is released under the
+**DirectAdmin Laravel Manager Source-Available License 1.0**:
+
+- Free to use, including commercial use and paid hosting services
+- Free to copy and share unmodified versions
+- No right to modify or distribute modified versions
+- Changes are welcome as proposals or patches and are reviewed by the maintainer
+
+See [LICENSE](LICENSE) for the full terms and [CONTRIBUTING.md](CONTRIBUTING.md)
+for the contribution process.
+
+For permissions beyond this license, contact the maintainer through the official
+repository.
 
 ---
 
@@ -229,8 +216,18 @@ bash tests/smoke.sh
 
 ### لایسنس
 
-هنوز لایسنس انتخاب نشده است. قبل از انتشار عمومی Repository یک فایل `LICENSE`
-اضافه کنید.
+این پروژه **Source-Available** است، نه Open Source. لایسنس آن
+**DirectAdmin Laravel Manager Source-Available License 1.0** است:
+
+- استفاده آزاد، شامل استفاده تجاری و ارائه سرویس هاستینگ
+- کپی و توزیع نسخه‌های بدون تغییر آزاد است
+- حق تغییر یا انتشار نسخه تغییر‌یافته وجود ندارد
+- تغییرات به‌صورت پیشنهاد یا Patch پذیرفته می‌شوند و توسط نگه‌دارنده بررسی می‌شوند
+
+متن کامل: [LICENSE](LICENSE)  
+فرایند مشارکت: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+برای دریافت مجوزهای بیشتر، از طریق مخزن رسمی با نگه‌دارنده تماس بگیرید.
 
 ---
 

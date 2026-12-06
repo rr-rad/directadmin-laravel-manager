@@ -1,0 +1,110 @@
+DirectAdmin Laravel Manager Source-Available License 1.0
+Copyright (c) 2026 Reza Rad. All rights reserved.
+
+This is a source-available license. It is not an OSI-approved open-source
+license. The Software is made available for use, but not for modification or
+redistribution of modified versions, except as expressly permitted below.
+
+1. Definitions
+
+"Software" means the source code, documentation, configuration, assets, and
+other materials in this repository, together with any unmodified copies.
+
+"Modified Version" means any work based on the Software that changes, adds to,
+removes from, translates, adapts, combines with, or otherwise builds upon the
+Software.
+
+"Licensor" means Reza Rad, or the legal entity that owns the copyright in the
+Software.
+
+2. Grant of Use
+
+Subject to this license, the Licensor grants you a perpetual, worldwide,
+non-exclusive, royalty-free license to:
+
+  (a) use, install, and run the Software for any lawful purpose, including
+      commercial use and providing paid hosting or managed services to third
+      parties;
+
+  (b) reproduce the Software and distribute unmodified copies of it, provided
+      that every copy keeps this license and all copyright notices intact; and
+
+  (c) make the Software available to your clients only as part of an
+      unmodified installation.
+
+3. Restrictions
+
+You may not:
+
+  (a) modify, adapt, translate, reverse engineer for the purpose of creating a
+      competing or derivative implementation, or create a Modified Version of
+      the Software, except as permitted by Section 4;
+
+  (b) distribute, publish, sublicense, sell, or otherwise make available a
+      Modified Version;
+
+  (c) remove, obscure, or alter any copyright, license, or attribution notice;
+      or
+
+  (d) use the Licensor's name, logo, or trademarks to endorse or promote your
+      use of the Software without prior written permission.
+
+4. Contribution Preparation Exception
+
+Notwithstanding Section 3(a), you may make a private copy of the Software and
+modify it solely to prepare a patch, pull request, issue attachment, or written
+suggestion for the Licensor, provided that:
+
+  (a) you do not deploy or use the modified copy in production;
+
+  (b) you do not distribute the modified copy to anyone other than the Licensor
+      or through the official project contribution channel; and
+
+  (c) you grant the contribution license in Section 5.
+
+5. Contributions
+
+By submitting code, patches, documentation, designs, suggestions, or other
+material to the Licensor, you grant the Licensor a perpetual, worldwide,
+non-exclusive, royalty-free, irrevocable, sublicensable, and transferable
+license to use, reproduce, modify, adapt, publish, distribute, and relicense
+your contribution as part of the Software or any other project.
+
+You represent that you have the legal right to grant this license and that
+your contribution does not knowingly infringe the rights of any third party.
+The Licensor is not obligated to accept, merge, or use any contribution.
+
+6. Termination
+
+This license terminates automatically if you breach any of its terms. On
+termination, you must stop using and distributing the Software and destroy all
+copies in your possession or control, except copies required by law. Sections
+3, 5, 7, and 8 survive termination.
+
+7. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. THE LICENSOR
+DOES NOT WARRANT THAT THE SOFTWARE WILL BE ERROR-FREE OR UNINTERRUPTED.
+
+8. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR SHALL NOT BE
+LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE
+DAMAGES, OR FOR ANY LOSS OF PROFITS, DATA, BUSINESS, OR GOODWILL, ARISING OUT
+OF OR RELATED TO THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES. THE LICENSOR'S TOTAL LIABILITY UNDER THIS LICENSE
+SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE SOFTWARE, OR USD 100 IF YOU PAID
+NOTHING.
+
+9. General
+
+If any provision of this license is held unenforceable, the remaining
+provisions remain in effect. No failure to enforce a provision is a waiver.
+This license is the entire agreement concerning the Software and supersedes
+any prior or contemporaneous understandings on the same subject.
+
+For permissions beyond this license, including modification, redistribution of
+modified versions, or commercial relicensing, contact the Licensor through the
+official project repository.
