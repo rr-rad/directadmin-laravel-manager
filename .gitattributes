@@ -15,6 +15,9 @@
 *.json text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+LICENSE text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
 
 # Archives are binary.
 *.zip binary
